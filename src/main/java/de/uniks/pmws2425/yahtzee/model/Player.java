@@ -1,0 +1,378 @@
+package de.uniks.pmws2425.yahtzee.model;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Collections;
+import java.util.Collection;
+import java.beans.PropertyChangeSupport;
+
+public class Player
+{
+   public static final String PROPERTY_NAME = "name";
+   public static final String PROPERTY_POINTS = "points";
+   public static final String PROPERTY_CAN_PLAY = "canPlay";
+   public static final String PROPERTY_ROLLS_COUNT = "rollsCount";
+   public static final String PROPERTY_SELECTED_FIELD = "selectedField";
+   public static final String PROPERTY_PLAYED_FIELDS = "playedFields";
+   public static final String PROPERTY_DICES = "dices";
+   public static final String PROPERTY_GAME = "game";
+   public static final String PROPERTY_OPPONENTS = "opponents";
+   private String name;
+   private int points;
+   private boolean canPlay;
+   private int rollsCount;
+   private String selectedField;
+   private List<String> playedFields;
+   private List<Dice> dices;
+   private Game game;
+   private List<Player> opponents;
+   protected PropertyChangeSupport listeners;
+
+   public String getName()
+   {
+      return this.name;
+   }
+
+   public Player setName(String value)
+   {
+      if (Objects.equals(value, this.name))
+      {
+         return this;
+      }
+
+      final String oldValue = this.name;
+      this.name = value;
+      this.firePropertyChange(PROPERTY_NAME, oldValue, value);
+      return this;
+   }
+
+   public int getPoints()
+   {
+      return this.points;
+   }
+
+   public Player setPoints(int value)
+   {
+      if (value == this.points)
+      {
+         return this;
+      }
+
+      final int oldValue = this.points;
+      this.points = value;
+      this.firePropertyChange(PROPERTY_POINTS, oldValue, value);
+      return this;
+   }
+
+   public boolean isCanPlay()
+   {
+      return this.canPlay;
+   }
+
+   public Player setCanPlay(boolean value)
+   {
+      if (value == this.canPlay)
+      {
+         return this;
+      }
+
+      final boolean oldValue = this.canPlay;
+      this.canPlay = value;
+      this.firePropertyChange(PROPERTY_CAN_PLAY, oldValue, value);
+      return this;
+   }
+
+   public int getRollsCount()
+   {
+      return this.rollsCount;
+   }
+
+   public Player setRollsCount(int value)
+   {
+      if (value == this.rollsCount)
+      {
+         return this;
+      }
+
+      final int oldValue = this.rollsCount;
+      this.rollsCount = value;
+      this.firePropertyChange(PROPERTY_ROLLS_COUNT, oldValue, value);
+      return this;
+   }
+
+   public String getSelectedField()
+   {
+      return this.selectedField;
+   }
+
+   public Player setSelectedField(String value)
+   {
+      if (Objects.equals(value, this.selectedField))
+      {
+         return this;
+      }
+
+      final String oldValue = this.selectedField;
+      this.selectedField = value;
+      this.firePropertyChange(PROPERTY_SELECTED_FIELD, oldValue, value);
+      return this;
+   }
+
+   public List<String> getPlayedFields()
+   {
+      return this.playedFields != null ? Collections.unmodifiableList(this.playedFields) : Collections.emptyList();
+   }
+
+   public Player withPlayedFields(String value)
+   {
+      if (this.playedFields == null)
+      {
+         this.playedFields = new ArrayList<>();
+      }
+      if (this.playedFields.add(value))
+      {
+         this.firePropertyChange(PROPERTY_PLAYED_FIELDS, null, value);
+      }
+      return this;
+   }
+
+   public Player withPlayedFields(String... value)
+   {
+      for (final String item : value)
+      {
+         this.withPlayedFields(item);
+      }
+      return this;
+   }
+
+   public Player withPlayedFields(Collection<? extends String> value)
+   {
+      for (final String item : value)
+      {
+         this.withPlayedFields(item);
+      }
+      return this;
+   }
+
+   public Player withoutPlayedFields(String value)
+   {
+      if (this.playedFields != null && this.playedFields.removeAll(Collections.singleton(value)))
+      {
+         this.firePropertyChange(PROPERTY_PLAYED_FIELDS, value, null);
+      }
+      return this;
+   }
+
+   public Player withoutPlayedFields(String... value)
+   {
+      for (final String item : value)
+      {
+         this.withoutPlayedFields(item);
+      }
+      return this;
+   }
+
+   public Player withoutPlayedFields(Collection<? extends String> value)
+   {
+      for (final String item : value)
+      {
+         this.withoutPlayedFields(item);
+      }
+      return this;
+   }
+
+   public List<Dice> getDices()
+   {
+      return this.dices != null ? Collections.unmodifiableList(this.dices) : Collections.emptyList();
+   }
+
+   public Player withDices(Dice value)
+   {
+      if (this.dices == null)
+      {
+         this.dices = new ArrayList<>();
+      }
+      if (!this.dices.contains(value))
+      {
+         this.dices.add(value);
+         value.setPlayer(this);
+         this.firePropertyChange(PROPERTY_DICES, null, value);
+      }
+      return this;
+   }
+
+   public Player withDices(Dice... value)
+   {
+      for (final Dice item : value)
+      {
+         this.withDices(item);
+      }
+      return this;
+   }
+
+   public Player withDices(Collection<? extends Dice> value)
+   {
+      for (final Dice item : value)
+      {
+         this.withDices(item);
+      }
+      return this;
+   }
+
+   public Player withoutDices(Dice value)
+   {
+      if (this.dices != null && this.dices.remove(value))
+      {
+         value.setPlayer(null);
+         this.firePropertyChange(PROPERTY_DICES, value, null);
+      }
+      return this;
+   }
+
+   public Player withoutDices(Dice... value)
+   {
+      for (final Dice item : value)
+      {
+         this.withoutDices(item);
+      }
+      return this;
+   }
+
+   public Player withoutDices(Collection<? extends Dice> value)
+   {
+      for (final Dice item : value)
+      {
+         this.withoutDices(item);
+      }
+      return this;
+   }
+
+   public Game getGame()
+   {
+      return this.game;
+   }
+
+   public Player setGame(Game value)
+   {
+      if (this.game == value)
+      {
+         return this;
+      }
+
+      final Game oldValue = this.game;
+      if (this.game != null)
+      {
+         this.game = null;
+         oldValue.withoutPlayers(this);
+      }
+      this.game = value;
+      if (value != null)
+      {
+         value.withPlayers(this);
+      }
+      this.firePropertyChange(PROPERTY_GAME, oldValue, value);
+      return this;
+   }
+
+   public List<Player> getOpponents()
+   {
+      return this.opponents != null ? Collections.unmodifiableList(this.opponents) : Collections.emptyList();
+   }
+
+   public Player withOpponents(Player value)
+   {
+      if (this.opponents == null)
+      {
+         this.opponents = new ArrayList<>();
+      }
+      if (!this.opponents.contains(value))
+      {
+         this.opponents.add(value);
+         value.withOpponents(this);
+         this.firePropertyChange(PROPERTY_OPPONENTS, null, value);
+      }
+      return this;
+   }
+
+   public Player withOpponents(Player... value)
+   {
+      for (final Player item : value)
+      {
+         this.withOpponents(item);
+      }
+      return this;
+   }
+
+   public Player withOpponents(Collection<? extends Player> value)
+   {
+      for (final Player item : value)
+      {
+         this.withOpponents(item);
+      }
+      return this;
+   }
+
+   public Player withoutOpponents(Player value)
+   {
+      if (this.opponents != null && this.opponents.remove(value))
+      {
+         value.withoutOpponents(this);
+         this.firePropertyChange(PROPERTY_OPPONENTS, value, null);
+      }
+      return this;
+   }
+
+   public Player withoutOpponents(Player... value)
+   {
+      for (final Player item : value)
+      {
+         this.withoutOpponents(item);
+      }
+      return this;
+   }
+
+   public Player withoutOpponents(Collection<? extends Player> value)
+   {
+      for (final Player item : value)
+      {
+         this.withoutOpponents(item);
+      }
+      return this;
+   }
+
+   public boolean firePropertyChange(String propertyName, Object oldValue, Object newValue)
+   {
+      if (this.listeners != null)
+      {
+         this.listeners.firePropertyChange(propertyName, oldValue, newValue);
+         return true;
+      }
+      return false;
+   }
+
+   public PropertyChangeSupport listeners()
+   {
+      if (this.listeners == null)
+      {
+         this.listeners = new PropertyChangeSupport(this);
+      }
+      return this.listeners;
+   }
+
+   @Override
+   public String toString()
+   {
+      final StringBuilder result = new StringBuilder();
+      result.append(' ').append(this.getName());
+      result.append(' ').append(this.getSelectedField());
+      result.append(' ').append(this.getPlayedFields());
+      return result.substring(1);
+   }
+
+   public void removeYou()
+   {
+      this.withoutDices(new ArrayList<>(this.getDices()));
+      this.setGame(null);
+      this.withoutOpponents(new ArrayList<>(this.getOpponents()));
+   }
+}
