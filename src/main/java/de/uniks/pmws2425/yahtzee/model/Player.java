@@ -17,6 +17,10 @@ public class Player
    public static final String PROPERTY_DICES = "dices";
    public static final String PROPERTY_GAME = "game";
    public static final String PROPERTY_OPPONENTS = "opponents";
+   public static final String PROPERTY_TOTAL = "total";
+   public static final String PROPERTY_UPPER_PART = "upperPart";
+   public static final String PROPERTY_LOWER_PART = "lowerPart";
+   public static final String PROPERTY_BONUS = "bonus";
    private String name;
    private int points;
    private boolean canPlay;
@@ -27,6 +31,10 @@ public class Player
    private Game game;
    private List<Player> opponents;
    protected PropertyChangeSupport listeners;
+   private int total;
+   private int upperPart;
+   private int lowerPart;
+   private int bonus;
 
    public String getName()
    {
@@ -337,6 +345,78 @@ public class Player
       {
          this.withoutOpponents(item);
       }
+      return this;
+   }
+
+   public int getTotal()
+   {
+      return this.total;
+   }
+
+   public Player setTotal(int value)
+   {
+      if (value == this.total)
+      {
+         return this;
+      }
+
+      final int oldValue = this.total;
+      this.total = value;
+      this.firePropertyChange(PROPERTY_TOTAL, oldValue, value);
+      return this;
+   }
+
+   public int getUpperPart()
+   {
+      return this.upperPart;
+   }
+
+   public Player setUpperPart(int value)
+   {
+      if (value == this.upperPart)
+      {
+         return this;
+      }
+
+      final int oldValue = this.upperPart;
+      this.upperPart = value;
+      this.firePropertyChange(PROPERTY_UPPER_PART, oldValue, value);
+      return this;
+   }
+
+   public int getLowerPart()
+   {
+      return this.lowerPart;
+   }
+
+   public Player setLowerPart(int value)
+   {
+      if (value == this.lowerPart)
+      {
+         return this;
+      }
+
+      final int oldValue = this.lowerPart;
+      this.lowerPart = value;
+      this.firePropertyChange(PROPERTY_LOWER_PART, oldValue, value);
+      return this;
+   }
+
+   public int getBonus()
+   {
+      return this.bonus;
+   }
+
+   public Player setBonus(int value)
+   {
+      if (value == this.bonus)
+      {
+         return this;
+      }
+
+      final int oldValue = this.bonus;
+      this.bonus = value;
+      this.firePropertyChange(PROPERTY_BONUS, oldValue, value);
       return this;
    }
 

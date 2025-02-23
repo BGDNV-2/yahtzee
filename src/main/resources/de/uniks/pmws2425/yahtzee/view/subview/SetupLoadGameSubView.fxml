@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="89.0" prefWidth="296.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Button fx:id="loadButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" text="Load" translateX="240.0" />
+      <Text fx:id="firstPlayer" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1 (09)" translateY="-25.0">
+         <font>
+            <Font name="Helvetica" size="15.0" />
+         </font>
+      </Text>
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="v" translateX="100.0" translateY="-42.0" />
+      <Text fx:id="secondPlayer" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2 (09)" translateX="121.0" translateY="-61.0">
+         <font>
+            <Font name="Helvetica" size="15.0" />
+         </font>
+      </Text>
+   </children>
+</VBox>

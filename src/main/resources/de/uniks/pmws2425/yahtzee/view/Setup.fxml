@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Button fx:id="startButton" defaultButton="true" mnemonicParsing="false" prefHeight="499.0" prefWidth="102.0" style="-fx-background-color: red;" text="Start Game" textFill="WHITE" translateX="249.0" translateY="320.0" />
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Yahtzee Game" translateX="167.0" translateY="-10.0">
+         <font>
+            <Font name="Helvetica" size="37.0" />
+         </font>
+      </Text>
+      <VBox fx:id="playerContainer" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="552.0" prefWidth="275.0" translateX="10.0" translateY="90.0" />
+      <VBox fx:id="savesContainer" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="503.0" prefWidth="257.0" translateX="340.0" translateY="-80.0" />
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="41.0" prefWidth="297.0" translateX="10.0" translateY="-120.0">
+         <children>
+            <TextField fx:id="playerOneNameTextField" maxWidth="-Infinity" prefHeight="26.0" prefWidth="180.0" promptText="Type your name here..." translateX="89.0" />
+            <Text fx:id="playerName" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1" translateY="-17.0">
+               <font>
+                  <Font name="Helvetica" size="16.0" />
+               </font>
+            </Text>
+         </children>
+      </VBox>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="41.0" prefWidth="297.0" translateX="10.0" translateY="-120.0">
+         <children>
+            <TextField fx:id="playerTwoNameTextField" maxWidth="-Infinity" prefHeight="26.0" prefWidth="180.0" promptText="Type your name here..." translateX="89.0" />
+            <Text fx:id="playerName1" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2" translateY="-17.0">
+               <font>
+                  <Font name="Helvetica" size="16.0" />
+               </font>
+            </Text>
+         </children>
+      </VBox>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="41.0" prefWidth="297.0" translateX="10.0" translateY="-120.0">
+         <children>
+            <TextField fx:id="playerThreeNameTextField" maxWidth="-Infinity" prefHeight="26.0" prefWidth="180.0" promptText="Type your name here..." translateX="89.0" />
+            <Text fx:id="playerName2" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 3" translateY="-17.0">
+               <font>
+                  <Font name="Helvetica" size="16.0" />
+               </font>
+            </Text>
+         </children>
+      </VBox>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="41.0" prefWidth="297.0" translateX="10.0" translateY="-120.0">
+         <children>
+            <TextField fx:id="playerFourNameTextField" maxWidth="-Infinity" prefHeight="26.0" prefWidth="180.0" promptText="Type your name here..." translateX="89.0" />
+            <Text fx:id="playerName3" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 4" translateY="-17.0">
+               <font>
+                  <Font name="Helvetica" size="16.0" />
+               </font>
+            </Text>
+         </children>
+      </VBox>
+   </children>
+</VBox>

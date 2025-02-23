@@ -24,6 +24,12 @@ public class GenModel implements ClassModelDecorator {
         private String selectedField;
         private List<String> playedFields;
 
+        // These fields were not in the modelling part
+        private int total;
+        private int upperPart;
+        private int lowerPart;
+        private int bonus;
+
         @Link("players")
         private Game game;
 

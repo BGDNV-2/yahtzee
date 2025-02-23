@@ -16,7 +16,7 @@
   roles: 	dice_player
 
 - player: 	org.fulib.classmodel.Clazz
-  attributes: 	player_name 	player_points 	player_canPlay 	player_rollsCount 	player_selectedField 	player_playedFields
+  attributes: 	player_name 	player_points 	player_canPlay 	player_rollsCount 	player_selectedField 	player_playedFields 	player_total 	player_upperPart 	player_lowerPart 	player_bonus
   model: 	c
   modified: 	false
   name: 	Player
@@ -120,6 +120,42 @@
   propertyStyle: 	Bean
   type: 	String
   typeSignature: 	String
+
+- player_total: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_total
+  modified: 	false
+  name: 	total
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_upperPart: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_upperPart
+  modified: 	false
+  name: 	upperPart
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_lowerPart: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_lowerPart
+  modified: 	false
+  name: 	lowerPart
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_bonus: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_bonus
+  modified: 	false
+  name: 	bonus
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
 
 - player_dices: 	org.fulib.classmodel.AssocRole
   aggregation: 	false

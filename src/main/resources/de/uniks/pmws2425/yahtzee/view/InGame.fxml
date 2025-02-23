@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="957.0" prefWidth="1124.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <HBox prefHeight="957.0" prefWidth="736.0">
+         <children>
+            <GridPane translateX="20.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Only 1's count" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Only 2's count" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Only 3's count" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Only 4's count" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Only 5's count" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Only 6's count" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Total" translateX="7.0" wrappingWidth="65.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Text>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="+35 Points" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="All points count" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="12" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="All points count" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="13" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="+25 Points" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="14" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="+30 Points" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="15" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="+40 Points" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="16" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="+50 Points" translateX="7.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="17" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Score" translateX="7.0" wrappingWidth="65.00130462646484" GridPane.rowIndex="21">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Text>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Total Upper Part" translateX="2.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="20" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Total Lower Part" translateX="2.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="19" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Chance" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="18" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="YAHTZEE" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="17" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="All points count" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.columnIndex="1" GridPane.rowIndex="18" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Big Straight" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="16" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Small Straight" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="15" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Full House" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="14" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="4 of a kind" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="13" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3 of a kind" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="12" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Total Upper Part" translateX="2.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="9" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="8" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Bonus for 63 or more points" translateX="3.0" wrappingWidth="100.00130462646484" GridPane.rowIndex="8" />
+                  <ImageView fx:id="twoImageView" fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="30.0" GridPane.rowIndex="2" />
+                  <ImageView fx:id="threeImageView" fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="30.0" GridPane.rowIndex="3" />
+                  <ImageView fx:id="fourImageView" fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="30.0" GridPane.rowIndex="4" />
+                  <ImageView fx:id="fiveImageView" fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="30.0" GridPane.rowIndex="5" />
+                  <ImageView fx:id="sixImageView" fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="30.0" GridPane.rowIndex="6" />
+                  <ImageView fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="21.0" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                  <ImageView fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="21.0" GridPane.columnIndex="1" GridPane.rowIndex="19" />
+                  <ImageView fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="21.0" GridPane.columnIndex="1" GridPane.rowIndex="20" />
+                  <ImageView fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="21.0" GridPane.columnIndex="1" GridPane.rowIndex="21" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" />
+                  <Pane fx:id="onePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="1">
+                     <children>
+                        <ImageView fx:id="oneImageView" fitHeight="36.0" fitWidth="57.0" layoutX="21.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true" translateX="9.0" translateY="-6.0" />
+                     </children></Pane>
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="2" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="3" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="4" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="5" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="6" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="7" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="9" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="12" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="12" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="13" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="13" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="14" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="14" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="15" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="15" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="16" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="16" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="17" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="17" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="18" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="18" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="19" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="19" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="20" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="20" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="21" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.columnIndex="1" GridPane.rowIndex="21" />
+               </children>
+            </GridPane>
+            <HBox fx:id="playerContainer" prefHeight="957.0" prefWidth="515.0" translateX="20.0" />
+         </children>
+      </HBox>
+      <VBox prefHeight="957.0" prefWidth="389.0">
+         <children>
+            <Button fx:id="leaveButton" mnemonicParsing="false" text="LEAVE" translateX="325.0" translateY="10.0" />
+            <Text fx:id="rollCountText" fill="#3275f2" strokeType="OUTSIDE" strokeWidth="0.0" text="x" translateX="110.0" translateY="110.0">
+               <font>
+                  <Font name="Helvetica" size="33.0" />
+               </font>
+            </Text>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Rolls" translateX="145.0" translateY="77.0">
+               <font>
+                  <Font name="Helvetica" size="33.0" />
+               </font>
+            </Text>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Left" translateX="140.0" translateY="80.0">
+               <font>
+                  <Font name="Helvetica" size="33.0" />
+               </font>
+            </Text>
+            <ImageView fx:id="diceTwoImageView" fitHeight="79.0" fitWidth="87.0" pickOnBounds="true" preserveRatio="true" translateX="150.0" translateY="370.0" />
+            <ImageView fx:id="diceThreeImageView" fitHeight="79.0" fitWidth="87.0" pickOnBounds="true" preserveRatio="true" translateX="160.0" translateY="160.0" />
+            <ImageView fx:id="diceFourImageView" fitHeight="79.0" fitWidth="87.0" pickOnBounds="true" preserveRatio="true" translateX="190.0" translateY="-50.0" />
+            <ImageView fx:id="diceOneImageView" fitHeight="79.0" fitWidth="87.0" pickOnBounds="true" preserveRatio="true" translateY="-50.0" />
+            <ImageView fx:id="diceFiveImageView" fitHeight="79.0" fitWidth="87.0" pickOnBounds="true" preserveRatio="true" translateY="-50.0" />
+            <Button fx:id="rollButton" mnemonicParsing="false" prefHeight="76.0" prefWidth="192.0" style="-fx-background-color: blue;" text="ROLL" textFill="WHITE" translateX="90.0" translateY="140.0">
+               <font>
+                  <Font name="Helvetica‭ ‬עבה" size="25.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</HBox>
