@@ -25,7 +25,6 @@ public class InGameController implements Controller {
 
     private final App app;
     private final GameService gameService;
-    private final boolean isSeeded;
     private Parent parent;
     private final List<Player> players;
     private final Player player;
@@ -36,10 +35,9 @@ public class InGameController implements Controller {
     private PropertyChangeListener playedFieldsPropertyChangeListener;
 
 
-    public InGameController(App app, GameService gameService, boolean isSeeded) {
+    public InGameController(App app, GameService gameService) {
         this.app = app;
         this.gameService = gameService;
-        this.isSeeded = isSeeded;
 
         this.players = gameService.getPlayers();
         this.player = players.getFirst();
@@ -183,6 +181,8 @@ public class InGameController implements Controller {
         for (Dice dice : gameService.getDices()) {
             dice.listeners().removePropertyChangeListener(Dice.PROPERTY_IS_SELECTED, lockedDicePropertyChangeListener);
         }
+
+
     }
 
     private void setLeaveButton() {
@@ -196,6 +196,11 @@ public class InGameController implements Controller {
         if (rollButton.getText().equals(Constants.getNextPlayer())) {
             gameService.setNextPlayer();
             rollButton.setText(Constants.getRoll());
+            diceOneImageView.setImage(ResourceService.deleteDiceImage());
+            diceTwoImageView.setImage(ResourceService.deleteDiceImage());
+            diceThreeImageView.setImage(ResourceService.deleteDiceImage());
+            diceFourImageView.setImage(ResourceService.deleteDiceImage());
+            diceFiveImageView.setImage(ResourceService.deleteDiceImage());
             rollButton.setDisable(false);
             rollCountText.setText(String.valueOf(Constants.getMaxRollCount() - player.getRollsCount()));
             return;
@@ -206,7 +211,8 @@ public class InGameController implements Controller {
             return;
         }
 
-        gameService.roll(isSeeded);
+        gameService.roll();
+        gameService.calculateYahtzee();
 
         if (gameService.getDices().getFirst().isIsSelected()) {
             diceOneImageView.setImage(ResourceService.loadLockedDiceImage(gameService.getDices().getFirst()));

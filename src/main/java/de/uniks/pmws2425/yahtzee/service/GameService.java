@@ -10,11 +10,11 @@ import java.util.*;
 
 public class GameService {
 
-    private final boolean isSeeded;
+    private boolean isSeeded;
     private List<Dice> dices = new ArrayList<>();
     private List<Player> players = new ArrayList<>();
     private final List<String> allFields = Constants.getAllFields();
-    private int yahtzeeCounter = 0;
+    private final Random randomGenerator = setSeed(isSeeded);
 
     private Player player;
     private Game game;
@@ -26,9 +26,8 @@ public class GameService {
     }
 
 
-    public void roll(boolean isSeeded) {
+    public void roll() {
         int rollCount = player.getRollsCount();
-
 
         if (rollCount >= Constants.getMaxRollCount()) {
             this.player.setCanPlay(false);
@@ -38,9 +37,6 @@ public class GameService {
             this.player.setCanPlay(true);
             return;
         }
-
-
-        Random randomGenerator = setSeed(isSeeded);
 
         for (int i = 0; i < dices.size(); i++) {
             int randomNumber = randomGenerator.nextInt(1, 7);
@@ -172,7 +168,7 @@ public class GameService {
         } else {
             if (player.getYahtzeeBonus() == Constants.getYahtzee()) {
                 player.setYahtzeeBonus(Constants.getYahtzeeBonus());
-                return Constants.getYahtzeeBonus();
+                return Constants.getYahtzeeBonus() + Constants.getYahtzee();
             }
             return Constants.getZero();
         }
@@ -306,6 +302,10 @@ public class GameService {
 
     public Game getGame() {
         return game;
+    }
+
+    public boolean getSeed() {
+        return isSeeded;
     }
 
 

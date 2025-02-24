@@ -56,6 +56,9 @@ public class PlayerViewSubController implements Controller {
     public Label playerNameLabel;
 
     @FXML
+    public Pane playerPane;
+
+    @FXML
     public Label oneLabel;
 
     @FXML
@@ -186,13 +189,14 @@ public class PlayerViewSubController implements Controller {
 
         // PCLs
         setAllPropertyListeners();
-        this.player.listeners().addPropertyChangeListener(Player.PROPERTY_YAHTZEE_BONUS, yahtzeeBonusPropertyChangeListener);
+
     }
 
     @Override
     public Parent render() throws IOException {
 
         dices = gameService.getDices();
+        this.player.listeners().addPropertyChangeListener(Player.PROPERTY_YAHTZEE_BONUS, yahtzeeBonusPropertyChangeListener);
 
         onePane.setOnMouseClicked(event -> {
             if (gameService.getCurrentPlayer() != this.player) {
@@ -350,16 +354,12 @@ public class PlayerViewSubController implements Controller {
                 gameService.setPlayedField(Constants.getYahtzeeField());
                 removeDiceListener(yahtzeePropertyChangeListener);
             } else {
-                addDicesListener(yahtzeePropertyChangeListener);
                 int yahtzeePoints = gameService.calculateYahtzee();
                 gameService.calculateLowerPart(yahtzeePoints);
-                yahtzeeLabel.setText(String.valueOf(yahtzeePoints + yahtzeePoints / 2));
-                yahtzeePane.setStyle("-fx-background-color: #FDE100");
                 gameService.setPlayedField(Constants.getYahtzeeField());
                 removeDiceListener(yahtzeePropertyChangeListener);
                 gameService.setNextPlayer();
             }
-
             checkWinner();
         });
 
@@ -399,7 +399,6 @@ public class PlayerViewSubController implements Controller {
         removeDiceListener(yahtzeePropertyChangeListener);
         removeDiceListener(chancePropertyChangeListener);
 
-
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_POINTS, scorePropertyChangeListener);
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_BONUS, bonusPropertyChangeListener);
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_UPPER_PART, upperPartPropertyChangeListener);
@@ -407,17 +406,18 @@ public class PlayerViewSubController implements Controller {
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_CAN_PLAY, playerTurnPropertyChangeListener);
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_CAN_PLAY, deactivateOpponentFieldPropertyChangeListener);
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_YAHTZEE_BONUS, yahtzeeBonusPropertyChangeListener);
-
     }
-
 
     // HELPER MEHTODS
 
     private void setPlayerColor(Player player) {
         if (player.isCanPlay()) {
             playerNameLabel.setStyle("-fx-text-fill: #005b96; -fx-font-weight: bold; -fx-font-size: 16px;");
+            playerPane.setStyle("-fx-background-color: #FFAF00;");
+
         } else {
             playerNameLabel.setStyle("-fx-text-fill: #000000; -fx-font-weight: normal; -fx-font-size: 14px;");
+            playerPane.setStyle("-fx-background-color: default");
         }
     }
 
@@ -562,10 +562,10 @@ public class PlayerViewSubController implements Controller {
 
     private void yahtzeeBonusPropertyListener(PropertyChangeEvent propertyChangeEvent) {
         if (gameService.getCurrentPlayer() == this.player) {
-            int yahtzeeValue = gameService.calculateYahtzee();
-            if (player.getYahtzeeBonus() == 100) {
+            if (player.getYahtzeeBonus() == Constants.getYahtzeeBonus()) {
+                gameService.calculateLowerPart(Constants.getYahtzeeBonus());
                 yahtzeePane.setStyle("-fx-background-color: #FDE100");
-                yahtzeeLabel.setText(String.valueOf(yahtzeeValue + 50));
+                yahtzeeLabel.setText(String.valueOf(150));
             }
         }
     }

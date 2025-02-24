@@ -100,7 +100,7 @@ public class SetupController implements Controller{
         if (players.size() >= Constants.getMinPlayerCount()) {
 
             gameService.setPlayers(players);
-            InGameController inGameController = new InGameController(app, gameService ,isSeeded);
+            InGameController inGameController = new InGameController(app, gameService);
             inGameController.init();
             app.show(inGameController);
         } else {
