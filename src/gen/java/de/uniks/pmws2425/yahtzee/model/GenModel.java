@@ -29,6 +29,10 @@ public class GenModel implements ClassModelDecorator {
         private int upperPart;
         private int lowerPart;
         private int bonus;
+        private int yahtzeeBonus;
+        private int wins;
+        private int losses;
+        private int bestScore;
 
         @Link("players")
         private Game game;

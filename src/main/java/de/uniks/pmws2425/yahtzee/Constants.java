@@ -14,8 +14,9 @@ public class Constants {
     private static final int BONUS = 35;
     private static final int BONUS_THRESHOLD = 63;
     private static final int ZERO = 0;
-    private static final int MAX_ROLL_COUNT = 3;
+    private static final int MAX_ROLL_COUNT = Integer.MAX_VALUE;
     private static final int MIN_PLAYER_COUNT = 2;
+    private static final int YAHTZEE_BONUS = 100;
 
     // FIELDS
     private static final String ONES = "ones";
@@ -77,6 +78,8 @@ public class Constants {
     }
 
     public static int getMinPlayerCount() { return MIN_PLAYER_COUNT; }
+
+    public static int getYahtzeeBonus() { return YAHTZEE_BONUS; }
 
     // GETTER FOR FIELDS
 

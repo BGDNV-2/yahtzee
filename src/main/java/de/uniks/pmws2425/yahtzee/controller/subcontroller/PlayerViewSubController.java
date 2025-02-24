@@ -50,6 +50,7 @@ public class PlayerViewSubController implements Controller {
     private PropertyChangeListener bonusPropertyChangeListener;
     private PropertyChangeListener upperPartPropertyChangeListener;
     private PropertyChangeListener lowerPartPropertyChangeListener;
+    private PropertyChangeListener yahtzeeBonusPropertyChangeListener;
 
     @FXML
     public Label playerNameLabel;
@@ -185,6 +186,7 @@ public class PlayerViewSubController implements Controller {
 
         // PCLs
         setAllPropertyListeners();
+        this.player.listeners().addPropertyChangeListener(Player.PROPERTY_YAHTZEE_BONUS, yahtzeeBonusPropertyChangeListener);
     }
 
     @Override
@@ -197,10 +199,9 @@ public class PlayerViewSubController implements Controller {
                 return;
             }
             setClickedPane(onePane, oneLabel);
+            removeDiceListener(onesPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getOnesField()))) {
-                gameService.calculateScore(gameService.calculateOnlyNumbers(1));
-                gameService.calculateBonus();
-                totalLabel.setText(String.valueOf(gameService.calculateTotal(1)));
+                calculateUpperPartAndSetTotal(1);
             }
             gameService.setPlayedField(Constants.getOnesField());
             checkWinner();
@@ -213,9 +214,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(twoPane, twoLabel);
             removeDiceListener(twosPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getTwosField()))) {
-                gameService.calculateScore(gameService.calculateOnlyNumbers(2));
-                gameService.calculateBonus();
-                totalLabel.setText(String.valueOf(gameService.calculateTotal(2)));
+                calculateUpperPartAndSetTotal(2);
             }
             gameService.setPlayedField(Constants.getTwosField());
             checkWinner();
@@ -228,9 +227,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(threePane, threeLabel);
             removeDiceListener(threesPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getThreesField()))) {
-                gameService.calculateScore(gameService.calculateOnlyNumbers(3));
-                gameService.calculateBonus();
-                totalLabel.setText(String.valueOf(gameService.calculateTotal(3)));
+                calculateUpperPartAndSetTotal(3);
             }
             gameService.setPlayedField(Constants.getThreesField());
             checkWinner();
@@ -243,9 +240,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(fourPane, fourLabel);
             removeDiceListener(foursPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getFoursField()))) {
-                gameService.calculateScore(gameService.calculateOnlyNumbers(4));
-                gameService.calculateBonus();
-                totalLabel.setText(String.valueOf(gameService.calculateTotal(4)));
+                calculateUpperPartAndSetTotal(4);
             }
             gameService.setPlayedField(Constants.getFoursField());
             checkWinner();
@@ -258,9 +253,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(fivePane, fiveLabel);
             removeDiceListener(fivesPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getFivesField()))) {
-                gameService.calculateScore(gameService.calculateOnlyNumbers(5));
-                gameService.calculateBonus();
-                totalLabel.setText(String.valueOf(gameService.calculateTotal(5)));
+                calculateUpperPartAndSetTotal(5);
             }
             gameService.setPlayedField(Constants.getFivesField());
             checkWinner();
@@ -273,9 +266,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(sixPane, sixLabel);
             removeDiceListener(sixesPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getSixesField()))) {
-                gameService.calculateScore(gameService.calculateOnlyNumbers(6));
-                gameService.calculateBonus();
-                totalLabel.setText(String.valueOf(gameService.calculateTotal(6)));
+                calculateUpperPartAndSetTotal(6);
             }
             gameService.setPlayedField(Constants.getSixesField());
             checkWinner();
@@ -288,8 +279,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(threeKindPane, threeKindLabel);
             removeDiceListener(threeKindPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getThreeKindField()))) {
-                gameService.calculateScore(gameService.calculateKinds(3));
-                gameService.calculateLowerPart();
+                gameService.calculateLowerPart(gameService.calculateKinds(3));
             }
             gameService.setPlayedField(Constants.getThreeKindField());
             checkWinner();
@@ -302,8 +292,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(fourKindPane, fourKindLabel);
             removeDiceListener(fourKindPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getFourKindField()))) {
-                gameService.calculateScore(gameService.calculateKinds(4));
-                gameService.calculateLowerPart();
+                gameService.calculateLowerPart(gameService.calculateKinds(4));
             }
             gameService.setPlayedField(Constants.getFourKindField());
             checkWinner();
@@ -316,8 +305,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(fullHousePane, fullHouseLabel);
             removeDiceListener(fullHousePropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getFullHouseField()))) {
-                gameService.calculateScore(gameService.calculateFullHouse());
-                gameService.calculateLowerPart();
+                gameService.calculateLowerPart(gameService.calculateFullHouse());
             }
             gameService.setPlayedField(Constants.getFullHouseField());
             checkWinner();
@@ -330,8 +318,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(smallPane, smallLabel);
             removeDiceListener(smallStraightPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getSmallStraightField()))) {
-                gameService.calculateScore(gameService.calculateStraights(4));
-                gameService.calculateLowerPart();
+                gameService.calculateLowerPart(gameService.calculateStraights(4));
             }
             gameService.setPlayedField(Constants.getSmallStraightField());
             checkWinner();
@@ -344,24 +331,35 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(bigPane, bigLabel);
             removeDiceListener(bigStraightPropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getBigStraightField()))) {
-                gameService.calculateScore(gameService.calculateStraights(5));
-                gameService.calculateLowerPart();
+                gameService.calculateLowerPart(gameService.calculateStraights(5));
             }
             gameService.setPlayedField(Constants.getBigStraightField());
             checkWinner();
         });
 
         yahtzeePane.setOnMouseClicked(event -> {
+
             if (gameService.getCurrentPlayer() != this.player) {
                 return;
             }
             setClickedPane(yahtzeePane, yahtzeeLabel);
-            removeDiceListener(yahtzeePropertyChangeListener);
+
             if (!(player.getPlayedFields().contains(Constants.getYahtzeeField()))) {
-                gameService.calculateScore(gameService.calculateYahtzee());
-                gameService.calculateLowerPart();
+                int yahtzeePoints = gameService.calculateYahtzee();
+                gameService.calculateLowerPart(yahtzeePoints);
+                gameService.setPlayedField(Constants.getYahtzeeField());
+                removeDiceListener(yahtzeePropertyChangeListener);
+            } else {
+                addDicesListener(yahtzeePropertyChangeListener);
+                int yahtzeePoints = gameService.calculateYahtzee();
+                gameService.calculateLowerPart(yahtzeePoints);
+                yahtzeeLabel.setText(String.valueOf(yahtzeePoints + yahtzeePoints / 2));
+                yahtzeePane.setStyle("-fx-background-color: #FDE100");
+                gameService.setPlayedField(Constants.getYahtzeeField());
+                removeDiceListener(yahtzeePropertyChangeListener);
+                gameService.setNextPlayer();
             }
-            gameService.setPlayedField(Constants.getYahtzeeField());
+
             checkWinner();
         });
 
@@ -372,8 +370,7 @@ public class PlayerViewSubController implements Controller {
             setClickedPane(chancePane, chanceLabel);
             removeDiceListener(chancePropertyChangeListener);
             if (!(player.getPlayedFields().contains(Constants.getChanceField()))) {
-                gameService.calculateScore(gameService.calculateChance());
-                gameService.calculateLowerPart();
+                gameService.calculateLowerPart(gameService.calculateChance());
             }
             gameService.setPlayedField(Constants.getChanceField());
             checkWinner();
@@ -402,12 +399,14 @@ public class PlayerViewSubController implements Controller {
         removeDiceListener(yahtzeePropertyChangeListener);
         removeDiceListener(chancePropertyChangeListener);
 
+
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_POINTS, scorePropertyChangeListener);
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_BONUS, bonusPropertyChangeListener);
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_UPPER_PART, upperPartPropertyChangeListener);
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_LOWER_PART, lowerPartPropertyChangeListener);
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_CAN_PLAY, playerTurnPropertyChangeListener);
         this.player.listeners().removePropertyChangeListener(Player.PROPERTY_CAN_PLAY, deactivateOpponentFieldPropertyChangeListener);
+        this.player.listeners().removePropertyChangeListener(Player.PROPERTY_YAHTZEE_BONUS, yahtzeeBonusPropertyChangeListener);
 
     }
 
@@ -421,9 +420,16 @@ public class PlayerViewSubController implements Controller {
             playerNameLabel.setStyle("-fx-text-fill: #000000; -fx-font-weight: normal; -fx-font-size: 14px;");
         }
     }
+
     private void setClickedPane(Parent pane, Label label) {
         pane.setStyle("-fx-background-color: #999");
         label.setStyle("-fx-text-fill: #000000");
+    }
+
+    private void calculateUpperPartAndSetTotal(int number) {
+        gameService.calculateTotal(number);
+        gameService.calculateUpperPart();
+        totalLabel.setText(String.valueOf(player.getTotal()));
     }
 
     private void setColorLabel(Label label) {
@@ -457,6 +463,7 @@ public class PlayerViewSubController implements Controller {
         lowerPartPropertyChangeListener = this::lowerPartPropertyListener;
         playerTurnPropertyChangeListener = this::playerTurnPropertyListener;
         deactivateOpponentFieldPropertyChangeListener = this::deactivateOpponentFieldPropertyListener;
+        yahtzeeBonusPropertyChangeListener = this::yahtzeeBonusPropertyListener;
 
         addDicesListener(onesPropertyChangeListener);
         addDicesListener(twosPropertyChangeListener);
@@ -477,22 +484,21 @@ public class PlayerViewSubController implements Controller {
         this.player.listeners().addPropertyChangeListener(Player.PROPERTY_UPPER_PART, upperPartPropertyChangeListener);
         this.player.listeners().addPropertyChangeListener(Player.PROPERTY_LOWER_PART, lowerPartPropertyChangeListener);
         this.player.listeners().addPropertyChangeListener(Player.PROPERTY_CAN_PLAY, deactivateOpponentFieldPropertyChangeListener);
-
     }
 
-
     // Events PCLs
+
     private void onesPropertyChangeListener(PropertyChangeEvent propertyChangeEvent) {
         if (gameService.getCurrentPlayer() == this.player) {
             oneLabel.setText(String.valueOf(gameService.calculateOnlyNumbers(1)));
         }
     }
-
     private void twosPropertyChangeListener(PropertyChangeEvent propertyChangeEvent) {
         if (gameService.getCurrentPlayer() == this.player) {
             twoLabel.setText(String.valueOf(gameService.calculateOnlyNumbers(2)));
         }
     }
+
     private void threesPropertyChangeListener(PropertyChangeEvent propertyChangeEvent) {
         if (gameService.getCurrentPlayer() == this.player) {
             threeLabel.setText(String.valueOf(gameService.calculateOnlyNumbers(3)));
@@ -550,6 +556,17 @@ public class PlayerViewSubController implements Controller {
     private void yahtzeePropertyListener(PropertyChangeEvent propertyChangeEvent) {
         if (gameService.getCurrentPlayer() == this.player) {
             yahtzeeLabel.setText(String.valueOf(gameService.calculateYahtzee()));
+
+        }
+    }
+
+    private void yahtzeeBonusPropertyListener(PropertyChangeEvent propertyChangeEvent) {
+        if (gameService.getCurrentPlayer() == this.player) {
+            int yahtzeeValue = gameService.calculateYahtzee();
+            if (player.getYahtzeeBonus() == 100) {
+                yahtzeePane.setStyle("-fx-background-color: #FDE100");
+                yahtzeeLabel.setText(String.valueOf(yahtzeeValue + 50));
+            }
         }
     }
 
@@ -578,13 +595,15 @@ public class PlayerViewSubController implements Controller {
             setColorLabel(secondUpperLabel);
             upperLabel.setText(String.valueOf(gameService.calculateUpperPart()));
             secondUpperLabel.setText(String.valueOf(gameService.calculateUpperPart()));
+            scoreLabel.setText(String.valueOf(player.getPoints()));
         }
     }
 
     private void lowerPartPropertyListener(PropertyChangeEvent propertyChangeEvent) {
         if (gameService.getCurrentPlayer() == this.player) {
             setColorLabel(lowerLabel);
-            lowerLabel.setText(String.valueOf(gameService.calculateLowerPart()));
+            lowerLabel.setText(String.valueOf(player.getLowerPart()));
+            scoreLabel.setText(String.valueOf(player.getPoints()));
         }
     }
 

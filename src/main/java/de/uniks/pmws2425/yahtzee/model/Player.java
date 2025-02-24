@@ -21,6 +21,10 @@ public class Player
    public static final String PROPERTY_UPPER_PART = "upperPart";
    public static final String PROPERTY_LOWER_PART = "lowerPart";
    public static final String PROPERTY_BONUS = "bonus";
+   public static final String PROPERTY_YAHTZEE_BONUS = "yahtzeeBonus";
+   public static final String PROPERTY_WINS = "wins";
+   public static final String PROPERTY_LOSSES = "losses";
+   public static final String PROPERTY_BEST_SCORE = "bestScore";
    private String name;
    private int points;
    private boolean canPlay;
@@ -35,6 +39,10 @@ public class Player
    private int upperPart;
    private int lowerPart;
    private int bonus;
+   private int yahtzeeBonus;
+   private int wins;
+   private int losses;
+   private int bestScore;
 
    public String getName()
    {
@@ -417,6 +425,78 @@ public class Player
       final int oldValue = this.bonus;
       this.bonus = value;
       this.firePropertyChange(PROPERTY_BONUS, oldValue, value);
+      return this;
+   }
+
+   public int getYahtzeeBonus()
+   {
+      return this.yahtzeeBonus;
+   }
+
+   public Player setYahtzeeBonus(int value)
+   {
+      if (value == this.yahtzeeBonus)
+      {
+         return this;
+      }
+
+      final int oldValue = this.yahtzeeBonus;
+      this.yahtzeeBonus = value;
+      this.firePropertyChange(PROPERTY_YAHTZEE_BONUS, oldValue, value);
+      return this;
+   }
+
+   public int getWins()
+   {
+      return this.wins;
+   }
+
+   public Player setWins(int value)
+   {
+      if (value == this.wins)
+      {
+         return this;
+      }
+
+      final int oldValue = this.wins;
+      this.wins = value;
+      this.firePropertyChange(PROPERTY_WINS, oldValue, value);
+      return this;
+   }
+
+   public int getLosses()
+   {
+      return this.losses;
+   }
+
+   public Player setLosses(int value)
+   {
+      if (value == this.losses)
+      {
+         return this;
+      }
+
+      final int oldValue = this.losses;
+      this.losses = value;
+      this.firePropertyChange(PROPERTY_LOSSES, oldValue, value);
+      return this;
+   }
+
+   public int getBestScore()
+   {
+      return this.bestScore;
+   }
+
+   public Player setBestScore(int value)
+   {
+      if (value == this.bestScore)
+      {
+         return this;
+      }
+
+      final int oldValue = this.bestScore;
+      this.bestScore = value;
+      this.firePropertyChange(PROPERTY_BEST_SCORE, oldValue, value);
       return this;
    }
 

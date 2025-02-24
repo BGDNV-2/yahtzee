@@ -16,7 +16,7 @@
   roles: 	dice_player
 
 - player: 	org.fulib.classmodel.Clazz
-  attributes: 	player_name 	player_points 	player_canPlay 	player_rollsCount 	player_selectedField 	player_playedFields 	player_total 	player_upperPart 	player_lowerPart 	player_bonus
+  attributes: 	player_name 	player_points 	player_canPlay 	player_rollsCount 	player_selectedField 	player_playedFields 	player_total 	player_upperPart 	player_lowerPart 	player_bonus 	player_yahtzeeBonus 	player_wins 	player_losses 	player_bestScore
   model: 	c
   modified: 	false
   name: 	Player
@@ -153,6 +153,42 @@
   id: 	Player_bonus
   modified: 	false
   name: 	bonus
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_yahtzeeBonus: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_yahtzeeBonus
+  modified: 	false
+  name: 	yahtzeeBonus
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_wins: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_wins
+  modified: 	false
+  name: 	wins
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_losses: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_losses
+  modified: 	false
+  name: 	losses
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_bestScore: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_bestScore
+  modified: 	false
+  name: 	bestScore
   propertyStyle: 	Bean
   type: 	int
   typeSignature: 	int

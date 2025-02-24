@@ -165,6 +165,10 @@ public class InGameController implements Controller {
 
         }
 
+        if (gameService.getGame().getWinner() != null) {
+
+        }
+
         return parent;
     }
 
@@ -267,8 +271,8 @@ public class InGameController implements Controller {
     }
 
     private void rollsCountPropertyListener(PropertyChangeEvent propertyChangeEvent) {
-        rollCountText.setText(String.valueOf(Constants.getMaxRollCount() - gameService.getCurrentPlayer().getRollsCount()));
         rollButton.setDisable(false);
+        rollCountText.setText(String.valueOf(Constants.getMaxRollCount() - gameService.getCurrentPlayer().getRollsCount()));
     }
     private void lockedDicePropertyListener(PropertyChangeEvent propertyChangeEvent) {
 
@@ -276,6 +280,7 @@ public class InGameController implements Controller {
 
     private void playedFieldsPropertyListener(PropertyChangeEvent propertyChangeEvent) {
         rollButton.setText("Next Player");
+        rollCountText.setText(String.valueOf(Constants.getMaxRollCount() - gameService.getCurrentPlayer().getRollsCount()));
         rollButton.setDisable(false);
     }
 }

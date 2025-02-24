@@ -14,6 +14,7 @@ public class GameService {
     private List<Dice> dices = new ArrayList<>();
     private List<Player> players = new ArrayList<>();
     private final List<String> allFields = Constants.getAllFields();
+    private int yahtzeeCounter = 0;
 
     private Player player;
     private Game game;
@@ -158,65 +159,82 @@ public class GameService {
 
     public int calculateYahtzee() {
 
-        boolean candidate = false;
-
         for (int i = 0; i < dices.size() - 1; i++) {
             if (dices.get(i).getNumber() != dices.get(i + 1).getNumber()) {
                 return Constants.getZero();
             }
-            candidate = true;
+
         }
 
-        if (candidate) {
+        if (!player.getPlayedFields().contains(Constants.getYahtzeeField())) {
+            player.setYahtzeeBonus(Constants.getYahtzee());
             return Constants.getYahtzee();
+        } else {
+            if (player.getYahtzeeBonus() == Constants.getYahtzee()) {
+                player.setYahtzeeBonus(Constants.getYahtzeeBonus());
+                return Constants.getYahtzeeBonus();
+            }
+            return Constants.getZero();
         }
-        return Constants.getZero();
-    }
-
-    public int calculateScore(int number) {
-        int score = player.getPoints();
-        score += number;
-        player.setPoints(score);
-        return score;
     }
 
     public int calculateTotal(int number) {
-        int total = player.getTotal();
-        total += calculateOnlyNumbers(number);
-        if (total >= Constants.getBonusThreshold()) {
-            player.setBonus(Constants.getBonus());
-        }
-        player.setTotal(total);
-        player.setUpperPart(total + player.getBonus());
+        int total = calculateOnlyNumbers(number);
+        player.setTotal(player.getTotal() + total);
         return total;
     }
 
     public int calculateBonus() {
-        int total = player.getTotal();
-
-        if (total >= Constants.getBonusThreshold()) {
+        if (player.getTotal() >= Constants.getBonusThreshold() && player.getBonus() == 0) {
             player.setBonus(Constants.getBonus());
-            return Constants.getBonus();
         }
-        return Constants.getZero();
+        return player.getBonus();
     }
 
     public int calculateUpperPart() {
+        calculateBonus();
         int upperPart = player.getTotal() + player.getBonus();
         player.setUpperPart(upperPart);
+
+        player.setPoints(upperPart + player.getLowerPart());
+
         return upperPart;
     }
 
-    public int calculateLowerPart() {
-        int lowerPart = player.getPoints() - player.getTotal();
+    public int calculateLowerPart(int number) {
+        int lowerPart = player.getLowerPart() + number;
         player.setLowerPart(lowerPart);
+        player.setPoints(player.getUpperPart() + player.getLowerPart());
         return lowerPart;
     }
 
-    public void checkWinner() {
-        if (this.player.getPlayedFields().containsAll(allFields)) {
-            game.setWinner(this.player);
+    public List<Player> checkWinner() {
+        List<Player> scoreBoardPlayers = new ArrayList<>();
+        scoreBoardPlayers.addAll(players);
+
+        if (scoreBoardPlayers.size() == players.size()) {
+            for (int i = 0; i < scoreBoardPlayers.size() - 1; i++) {
+                for (int j = 0; j < scoreBoardPlayers.size() - i - 1; j++) {
+                    if (scoreBoardPlayers.get(j).getPoints() < scoreBoardPlayers.get(j + 1).getPoints()) {
+                        Player tempPlayer = scoreBoardPlayers.get(j);
+                        scoreBoardPlayers.set(j, scoreBoardPlayers.get(j + 1));
+                        scoreBoardPlayers.set(j + 1, tempPlayer);
+                    }
+                }
+            }
+
+            if (scoreBoardPlayers.getLast().getPlayedFields().containsAll(allFields)) {
+                for (int i = 0; i < scoreBoardPlayers.size(); i++) {
+                    System.out.println("Clasament: Locul " + (i + 1) + scoreBoardPlayers.get(i) + "scor: " + scoreBoardPlayers.get(i).getPoints());
+                }
+                game.setWinner(scoreBoardPlayers.getFirst());
+                game.getWinner().setBestScore(scoreBoardPlayers.getFirst().getPoints());
+                winnerLoser();
+                return scoreBoardPlayers;
+            }
+
         }
+        return null;
     }
 
 
@@ -257,7 +275,7 @@ public class GameService {
 
 
     public Player getCurrentPlayer() {
-       return this.player;
+        return this.player;
     }
 
     public void setNextPlayer() {
@@ -304,6 +322,15 @@ public class GameService {
             }
         }
         return dices;
+    }
+
+    public void winnerLoser() {
+        List<Player> players = checkWinner();
+        players.remove(game.getWinner());
+        for (Player player : players) {
+            player.setLosses(player.getLosses() + 1);
+            player.setBestScore(player.getPoints());
+        }
     }
 
 }
