@@ -325,7 +325,6 @@ public class GameService {
     }
 
     public void winnerLoser() {
-        List<Player> players = checkWinner();
         players.remove(game.getWinner());
         for (Player player : players) {
             player.setLosses(player.getLosses() + 1);
