@@ -110,10 +110,6 @@ public class SetupController implements Controller{
 
     // HELPER METHODS
 
-    public List<Player> getPlayers() {
-        return players;
-    }
-
     private List<TextField> getNameFields() {
         List<TextField> textFields = new ArrayList<>();
         textFields.add(playerOneNameTextField);

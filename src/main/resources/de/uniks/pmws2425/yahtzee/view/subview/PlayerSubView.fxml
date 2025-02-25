@@ -47,7 +47,7 @@
             <ImageView fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="21.0" GridPane.rowIndex="4" />
             <ImageView fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="21.0" GridPane.rowIndex="5" />
             <ImageView fitHeight="36.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" translateX="21.0" GridPane.rowIndex="6" />
-            <Pane fx:id="playerPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;">
+            <Pane fx:id="playerPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;">
                <children>
                   <Label fx:id="playerNameLabel" layoutX="34.0" layoutY="13.0" text="Player">
                      <font>
@@ -55,75 +55,75 @@
                      </font>
                   </Label>
                </children></Pane>
-            <Pane fx:id="onePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="1">
+            <Pane fx:id="onePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="1">
                <children>
                   <Label fx:id="oneLabel" layoutX="46.0" layoutY="13.0" text="1" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="twoPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="2">
+            <Pane fx:id="twoPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="2">
                <children>
                   <Label fx:id="twoLabel" layoutX="46.0" layoutY="13.0" text="2" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="threePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="3">
+            <Pane fx:id="threePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="3">
                <children>
                   <Label fx:id="threeLabel" layoutX="46.0" layoutY="13.0" text="3" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="fourPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="4">
+            <Pane fx:id="fourPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="4">
                <children>
                   <Label fx:id="fourLabel" layoutX="46.0" layoutY="13.0" text="4" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="fivePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="5">
+            <Pane fx:id="fivePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="5">
                <children>
                   <Label fx:id="fiveLabel" layoutX="46.0" layoutY="13.0" text="5" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="sixPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="6">
+            <Pane fx:id="sixPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="6">
                <children>
                   <Label fx:id="sixLabel" layoutX="46.0" layoutY="13.0" text="6" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="7">
+            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="7">
                <children>
                   <Label fx:id="totalLabel" layoutX="30.0" layoutY="13.0" text="TOTAL" />
                </children></Pane>
-            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="9">
+            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="9">
                <children>
                   <Label fx:id="upperLabel" layoutX="32.0" layoutY="13.0" text="Upper" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="threeKindPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="12">
+            <Pane fx:id="threeKindPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="12">
                <children>
                   <Label fx:id="threeKindLabel" layoutX="43.0" layoutY="13.0" text="3x" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="fourKindPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="13">
+            <Pane fx:id="fourKindPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="13">
                <children>
                   <Label fx:id="fourKindLabel" layoutX="43.0" layoutY="13.0" text="4x" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="fullHousePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="14">
+            <Pane fx:id="fullHousePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="14">
                <children>
                   <Label fx:id="fullHouseLabel" layoutX="42.0" layoutY="13.0" text="FH" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="smallPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="15">
+            <Pane fx:id="smallPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="15">
                <children>
                   <Label fx:id="smallLabel" layoutX="33.0" layoutY="13.0" text="Small" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="bigPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="16">
+            <Pane fx:id="bigPane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="16">
                <children>
                   <Label fx:id="bigLabel" layoutX="40.0" layoutY="13.0" text="Big" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="yahtzeePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="17">
+            <Pane fx:id="yahtzeePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="17">
                <children>
                   <Label fx:id="yahtzeeLabel" layoutX="42.0" layoutY="13.0" text="YZ" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane fx:id="chancePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="18">
+            <Pane fx:id="chancePane" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="18">
                <children>
                   <Label fx:id="chanceLabel" layoutX="28.0" layoutY="13.0" text="Chance" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="19">
+            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="19">
                <children>
                   <Label fx:id="lowerLabel" layoutX="36.0" layoutY="13.0" text="lower" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="20">
+            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="20">
                <children>
                   <Label fx:id="secondUpperLabel" layoutX="19.0" layoutY="13.0" text="second up" textFill="#b9b9b9" />
                </children></Pane>
-            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #111;" GridPane.rowIndex="21">
+            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black;" GridPane.rowIndex="21">
                <children>
                   <Label fx:id="scoreLabel" layoutX="29.0" layoutY="13.0" text="SCORE">
                      <font>

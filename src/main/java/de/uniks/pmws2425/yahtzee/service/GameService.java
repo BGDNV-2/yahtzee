@@ -10,7 +10,7 @@ import java.util.*;
 
 public class GameService {
 
-    private boolean isSeeded = true;
+    private boolean isSeeded;
     private List<Dice> dices = new ArrayList<>();
     private List<Player> players = new ArrayList<>();
     private final List<String> allFields = Constants.getAllFields();
@@ -205,6 +205,19 @@ public class GameService {
     }
 
     public List<Player> checkWinner() {
+
+        boolean done = true;
+        for (Player player : this.players) {
+            if (player.getPlayedFields().size() < allFields.size()) {
+                done = false;
+                break;
+            }
+        }
+
+        if (!done) {
+            return null;
+        }
+
         List<Player> scoreBoardPlayers = new ArrayList<>();
         scoreBoardPlayers.addAll(players);
 
@@ -304,10 +317,6 @@ public class GameService {
         return game;
     }
 
-    public boolean getSeed() {
-        return isSeeded;
-    }
-
 
     // HELPER METHODS
     public List<Dice> getSortedDiceNumbers(List<Dice> dices) {
@@ -325,7 +334,7 @@ public class GameService {
     }
 
     public void winnerLoser() {
-        players.remove(game.getWinner());
+        //players.remove(game.getWinner());
         for (Player player : players) {
             player.setLosses(player.getLosses() + 1);
             player.setBestScore(player.getPoints());

@@ -112,13 +112,6 @@ public class InGameController implements Controller {
         fiveImageView.setImage(ResourceService.loadDiceDummyImage(5));
         sixImageView.setImage(ResourceService.loadDiceDummyImage(6));
 
-        // Begin state for the dices
-        diceOneImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().getFirst()));
-        diceTwoImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(1)));
-        diceThreeImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(2)));
-        diceFourImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(3)));
-        diceFiveImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(4)));
-
         leaveButton.setOnAction(event -> setLeaveButton());
         rollButton.setOnAction(event -> setRollButton());
 
@@ -163,10 +156,6 @@ public class InGameController implements Controller {
 
         }
 
-        if (gameService.getGame().getWinner() != null) {
-
-        }
-
         return parent;
     }
 
@@ -189,6 +178,7 @@ public class InGameController implements Controller {
         SetupController setupController = new SetupController(app, gameService);
         setupController.init();
         app.show(setupController);
+        destroy();
     }
 
     private void setRollButton() {
@@ -288,5 +278,11 @@ public class InGameController implements Controller {
         rollButton.setText("Next Player");
         rollCountText.setText(String.valueOf(Constants.getMaxRollCount() - gameService.getCurrentPlayer().getRollsCount()));
         rollButton.setDisable(false);
+
+        if (gameService.checkWinner() != null) {
+            ResultController resultController = new ResultController(app, gameService);
+            resultController.init();
+            app.show(resultController);
+        }
     }
 }

@@ -29,6 +29,7 @@ public class ResourceService {
         return new Image("de/uniks/pmws2425/yahtzee/graphics/Dice-" + diceNumber +".png");
     }
 
+
     public static Image deleteDiceImage() {
         return null;
     }
