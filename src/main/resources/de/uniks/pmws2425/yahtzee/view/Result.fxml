@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="137.0" prefWidth="600.0">
+         <children>
+            <ImageView fx:id="diceOneImageView" fitHeight="78.0" fitWidth="85.0" pickOnBounds="true" preserveRatio="true" translateX="30.0" translateY="24.0" />
+            <ImageView fx:id="diceTwoImageView" fitHeight="78.0" fitWidth="85.0" pickOnBounds="true" preserveRatio="true" translateX="470.0" translateY="-50.0" />
+            <Text fx:id="winnerText" strokeType="OUTSIDE" strokeWidth="0.0" text="WINNER" translateX="250.0" translateY="-110.0" wrappingWidth="107.98307228088379">
+               <font>
+                  <Font name="System Bold" size="25.0" />
+               </font>
+            </Text>
+         </children>
+      </VBox>
+      <VBox fx:id="scoreContainer" prefHeight="200.0" prefWidth="100.0" translateY="-50.0" />
+      <Button fx:id="backToStartButton" mnemonicParsing="false" prefHeight="69.0" prefWidth="146.0" text="Back To Start" translateX="230.0" translateY="-20.0" />
+   </children>
+</VBox>
