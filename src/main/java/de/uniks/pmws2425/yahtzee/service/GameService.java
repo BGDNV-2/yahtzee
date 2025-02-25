@@ -10,7 +10,7 @@ import java.util.*;
 
 public class GameService {
 
-    private boolean isSeeded;
+    private boolean isSeeded = true;
     private List<Dice> dices = new ArrayList<>();
     private List<Player> players = new ArrayList<>();
     private final List<String> allFields = Constants.getAllFields();
