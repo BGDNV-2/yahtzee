@@ -18,6 +18,7 @@ import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ResultController implements Controller {
@@ -67,16 +68,17 @@ public class ResultController implements Controller {
         }
 
         // Gimmick for the dices at the winner
-        diceOneImageView.setImage(ResourceService.loadDiceDummyImage(gameService.getGame().getWinner().getPoints() % 6));
-        diceTwoImageView.setImage(ResourceService.loadDiceDummyImage(gameService.getGame().getWinner().getPoints() % 6));
+        diceOneImageView.setImage(ResourceService.loadDiceDummyImage(6));
+        diceTwoImageView.setImage(ResourceService.loadDiceDummyImage(5));
 
-        if ((gameService.checkWinner() != null) && (gameService.checkWinner().getFirst().getPoints() != gameService.checkWinner().get(1).getPoints())) {
+        if (gameService.checkWinner().getFirst().getPoints() != gameService.checkWinner().get(1).getPoints()) {
             winnerText.setText("WINNER: " + gameService.getGame().getWinner().getName());
         } else {
             winnerText.setText("DRAW");
         }
 
         backToStartButton.setOnAction(event -> {
+            savePlayerStats();
             setBackToStartButton();
         });
     }
@@ -99,7 +101,6 @@ public class ResultController implements Controller {
     }
 
     private void setBackToStartButton() {
-        savePlayerStats();
         SetupController setupController = new SetupController(app, gameService);
         setupController.init();
         app.show(setupController);
@@ -108,8 +109,53 @@ public class ResultController implements Controller {
 
     public void savePlayerStats() {
         this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
-        List<Player> players = this.gameService.getPlayers();
         String fileName = Constants.getDataFolderName() + "/scoreboard.json";
+        List<Player> players;
+
+        // Load existent players from the scoreboard
+        try {
+           players = new ArrayList<>(List.of((objectMapper.readValue(Paths.get(fileName).toFile(), Player[].class))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        List<Player> newPlayers = gameService.getPlayers();
+
+        for (Player newPlayer : newPlayers) {
+
+            boolean foundOldPlayer = false;
+
+            for (Player oldPlayer : players) {
+                if (oldPlayer.getName().equals(newPlayer.getName())) {
+                    if (newPlayer.getWins() > oldPlayer.getWins()) {
+                        oldPlayer.setWins(newPlayer.getWins());
+                    }
+                    if (newPlayer.getLosses() > oldPlayer.getLosses()) {
+                        oldPlayer.setLosses(newPlayer.getLosses());
+                    }
+                    if (newPlayer.getBestScore() > oldPlayer.getBestScore()) {
+                        oldPlayer.setBestScore(newPlayer.getBestScore());
+                    }
+                    foundOldPlayer = true;
+                    break;
+                }
+            }
+
+            if (!foundOldPlayer) {
+                players.add(newPlayer);
+            }
+        }
+
+        for (int i = 0; i < players.size(); i++) {
+            for (int j = 0; j < players.size() - i - 1; j++) {
+                if (players.get(j).getWins() < players.get(j + 1).getWins()) {
+                    Player temp = players.get(j);
+                    players.set(j, players.get(j + 1));
+                    players.set(j + 1, temp);
+                }
+            }
+        }
+
         try {
             this.objectMapper.writeValue(Paths.get(fileName).toFile(), players);
         } catch (IOException e) {

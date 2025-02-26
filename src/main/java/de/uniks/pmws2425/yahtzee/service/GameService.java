@@ -206,6 +206,7 @@ public class GameService {
 
     public List<Player> checkWinner() {
 
+
         boolean done = true;
         for (Player player : this.players) {
             if (player.getPlayedFields().size() < allFields.size()) {
@@ -221,6 +222,9 @@ public class GameService {
         List<Player> scoreBoardPlayers = new ArrayList<>();
         scoreBoardPlayers.addAll(players);
 
+        if (game.getWinner() != null) {
+            return scoreBoardPlayers;
+        }
         if (scoreBoardPlayers.size() == players.size()) {
             for (int i = 0; i < scoreBoardPlayers.size() - 1; i++) {
                 for (int j = 0; j < scoreBoardPlayers.size() - i - 1; j++) {
@@ -232,16 +236,16 @@ public class GameService {
                 }
             }
 
-            if (scoreBoardPlayers.getLast().getPlayedFields().containsAll(allFields)) {
-                for (int i = 0; i < scoreBoardPlayers.size(); i++) {
-                    System.out.println("Clasament: Locul " + (i + 1) + scoreBoardPlayers.get(i) + "scor: " + scoreBoardPlayers.get(i).getPoints());
-                }
-                game.setWinner(scoreBoardPlayers.getFirst());
-                game.getWinner().setBestScore(scoreBoardPlayers.getFirst().getPoints());
-                game.setName(null);
-                winnerLoser();
-                return scoreBoardPlayers;
+
+            for (int i = 0; i < scoreBoardPlayers.size(); i++) {
+                System.out.println("Clasament: Locul " + (i + 1) + scoreBoardPlayers.get(i) + "scor: " + scoreBoardPlayers.get(i).getPoints());
             }
+            game.setWinner(scoreBoardPlayers.getFirst());
+            game.getWinner().setBestScore(scoreBoardPlayers.getFirst().getPoints());
+            game.setName(null);
+            winnerLoser();
+            return scoreBoardPlayers;
+
 
         }
         return null;
@@ -336,10 +340,12 @@ public class GameService {
 
     public void winnerLoser() {
         Player winner = game.getWinner();
+        if (winner == null) { return; }
         for (Player player : players) {
             if (player == winner && game.getName() == null) {
                 player.setWins(player.getWins() + 1);
             } else {
+
                 player.setLosses(player.getLosses() + 1);
             }
             if (player.getPoints() > player.getBestScore()) {

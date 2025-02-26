@@ -191,8 +191,11 @@ public class InGameController implements Controller {
             diceThreeImageView.setImage(ResourceService.deleteDiceImage());
             diceFourImageView.setImage(ResourceService.deleteDiceImage());
             diceFiveImageView.setImage(ResourceService.deleteDiceImage());
+
+            Player newPlayer = gameService.getCurrentPlayer();
+
+            rollCountText.setText(String.valueOf(Constants.getMaxRollCount() - newPlayer.getRollsCount()));
             rollButton.setDisable(false);
-            rollCountText.setText(String.valueOf(Constants.getMaxRollCount() - player.getRollsCount()));
             return;
         }
 
@@ -204,35 +207,11 @@ public class InGameController implements Controller {
         gameService.roll();
         gameService.calculateYahtzee();
 
-        if (gameService.getDices().getFirst().isIsSelected()) {
-            diceOneImageView.setImage(ResourceService.loadLockedDiceImage(gameService.getDices().getFirst()));
-        } else {
-            diceOneImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().getFirst()));
-        }
-
-        if (gameService.getDices().get(1).isIsSelected()) {
-            diceTwoImageView.setImage(ResourceService.loadLockedDiceImage(gameService.getDices().get(1)));
-        } else {
-            diceTwoImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(1)));
-        }
-
-        if (gameService.getDices().get(2).isIsSelected()) {
-            diceThreeImageView.setImage(ResourceService.loadLockedDiceImage(gameService.getDices().get(2)));
-        } else {
-            diceThreeImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(2)));
-        }
-
-        if (gameService.getDices().get(3).isIsSelected()) {
-            diceFourImageView.setImage(ResourceService.loadLockedDiceImage(gameService.getDices().get(3)));
-        } else {
-            diceFourImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(3)));
-        }
-
-        if (gameService.getDices().get(4).isIsSelected()) {
-            diceFiveImageView.setImage(ResourceService.loadLockedDiceImage(gameService.getDices().get(4)));
-        } else {
-            diceFiveImageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(4)));
-        }
+        toggleDice(0, diceOneImageView);
+        toggleDice(1, diceTwoImageView);
+        toggleDice(2, diceThreeImageView);
+        toggleDice(3, diceFourImageView);
+        toggleDice(4, diceFiveImageView);
 
         if (gameService.getCurrentPlayer().getRollsCount() >= Constants.getMaxRollCount()) {
             rollButton.setDisable(true);
@@ -285,4 +264,14 @@ public class InGameController implements Controller {
             app.show(resultController);
         }
     }
+
+    // HELPER METHODS
+    private void toggleDice(int diceNumber, ImageView imageView) {
+        if (gameService.getDices().get(diceNumber).isIsSelected()) {
+            imageView.setImage(ResourceService.loadLockedDiceImage(gameService.getDices().get(diceNumber)));
+        } else {
+           imageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(diceNumber)));
+        }
+    }
+
 }

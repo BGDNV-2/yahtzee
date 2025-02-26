@@ -3,6 +3,7 @@ package de.uniks.pmws2425.yahtzee.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Constants;
+import de.uniks.pmws2425.yahtzee.model.Dice;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
 import javafx.collections.FXCollections;
@@ -106,8 +107,8 @@ public class SetupController implements Controller{
     public Parent render() throws IOException {
 
         List<Player> playerList = loadScoreBoard();
-        name.setCellValueFactory(new PropertyValueFactory<>("name"));
         wins.setCellValueFactory(new PropertyValueFactory<>("wins"));
+        name.setCellValueFactory(new PropertyValueFactory<>("name"));
         losses.setCellValueFactory(new PropertyValueFactory<>("losses"));
         bestScore.setCellValueFactory(new PropertyValueFactory<>("bestScore"));
 
@@ -128,6 +129,14 @@ public class SetupController implements Controller{
         for (int i = 0; i < getNameFields().size(); i++) {
             if (!getNameFields().get(i).getText().isEmpty()) {
                 players.add(new Player().setName(getNameFields().get(i).getText()));
+            }
+        }
+
+        for (int i = 0; i < players.size(); i++) {
+            for (int j = i + 1; j < players.size(); j++) {
+                if (players.get(i).getName().equals(players.get(j).getName())) {
+                    players.get(j).setName(players.get(j). getName() + 1);
+                }
             }
         }
 
@@ -161,10 +170,23 @@ public class SetupController implements Controller{
         String fileName = Constants.getDataFolderName() + "/" + "scoreboard.json";
         List<Player> players;
         try {
-            players = List.of(objectMapper.readValue(Paths.get(fileName).toFile(), Player[].class));
+            players = new ArrayList<>(List.of(objectMapper.readValue(Paths.get(fileName).toFile(), Player[].class)));
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        for (int i = 0; i < players.size(); i++) {
+            for (int j = 0; j < players.size() - i - 1; j++) {
+                if (players.get(j).getWins() < players.get(j + 1).getWins()) {
+                    Player tempPlayer = players.get(j);
+                    players.set(j, players.get(j + 1));
+                    players.set(j + 1, tempPlayer);
+                }
+            }
+        }
+
+
         return players;
     }
 
