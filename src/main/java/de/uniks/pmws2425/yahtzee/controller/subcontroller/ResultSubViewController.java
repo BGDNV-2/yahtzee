@@ -13,8 +13,8 @@ import java.io.IOException;
 
 public class ResultSubViewController implements Controller {
 
-    private final GameService gameService;
-    private final App app;
+    private GameService gameService;
+    private App app;
     private Parent parent;
     private Player player;
 
@@ -56,6 +56,7 @@ public class ResultSubViewController implements Controller {
 
     @Override
     public void destroy() {
-
+        this.gameService = null;
+        this.app = null;
     }
 }

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="137.0" prefWidth="600.0">
          <children>
@@ -18,7 +19,7 @@
             </Text>
          </children>
       </VBox>
-      <VBox fx:id="scoreContainer" prefHeight="200.0" prefWidth="100.0" translateY="-50.0" />
-      <Button fx:id="backToStartButton" mnemonicParsing="false" prefHeight="69.0" prefWidth="146.0" text="Back To Start" translateX="230.0" translateY="-20.0" />
+      <VBox fx:id="scoreContainer" prefHeight="221.0" prefWidth="600.0" translateY="-70.0" />
+      <Button fx:id="backToStartButton" mnemonicParsing="false" prefHeight="91.0" prefWidth="146.0" text="Back To Start" translateX="230.0" translateY="-20.0" />
    </children>
 </VBox>

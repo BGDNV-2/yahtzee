@@ -1,4 +1,7 @@
 package de.uniks.pmws2425.yahtzee.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -25,21 +28,50 @@ public class Player
    public static final String PROPERTY_WINS = "wins";
    public static final String PROPERTY_LOSSES = "losses";
    public static final String PROPERTY_BEST_SCORE = "bestScore";
+
    private String name;
+
+   @JsonIgnore
    private int points;
+
+   @JsonIgnore
    private boolean canPlay;
+
+   @JsonIgnore
    private int rollsCount;
+
+   @JsonIgnore
    private String selectedField;
+
+   @JsonIgnore
    private List<String> playedFields;
+
+   @JsonIgnore
    private List<Dice> dices;
+
+   @JsonIgnore
    private Game game;
+
+   @JsonIgnore
    private List<Player> opponents;
+
    protected PropertyChangeSupport listeners;
+
+   @JsonIgnore
    private int total;
+
+   @JsonIgnore
    private int upperPart;
+
+   @JsonIgnore
    private int lowerPart;
+
+   @JsonIgnore
    private int bonus;
+
+   @JsonIgnore
    private int yahtzeeBonus;
+
    private int wins;
    private int losses;
    private int bestScore;

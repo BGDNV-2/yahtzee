@@ -37,6 +37,8 @@ public class Constants {
     private static final String NEXT_PLAYER = "Next Player";
     private static final String ROLL = "ROLL";
 
+    private static final String DATA_FOLDER_NAME = "data";
+
 
     // GETTER METHODS
     // GETTER FOR NUMBERS
@@ -130,4 +132,10 @@ public class Constants {
         fields.add(CHANCE_FIELD);
         return fields;
     }
+
+    // OTHER
+    public static String getDataFolderName() { return DATA_FOLDER_NAME; }
+
 }
+
+

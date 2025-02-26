@@ -1,17 +1,25 @@
 package de.uniks.pmws2425.yahtzee.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Constants;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,15 +31,21 @@ public class SetupController implements Controller{
     private boolean isSeeded;
     private final GameService gameService;
     private List<Player> players = new ArrayList<>();
+    private ObjectMapper objectMapper = new ObjectMapper();
 
     public SetupController(App app, GameService gameService) {
         this.app = app;
         this.gameService = gameService;
+
+        if (Files.notExists(Path.of(Constants.getDataFolderName()))) {
+            try {
+                Files.createDirectory(Path.of(Constants.getDataFolderName()));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
-
-    @FXML
-    public VBox savesContainer;
 
     @FXML
     public Button startButton;
@@ -48,6 +62,21 @@ public class SetupController implements Controller{
 
     @FXML
     public TextField playerFourNameTextField;
+
+    @FXML
+    public TableView<Player> scoreBoard;
+
+    @FXML
+    public TableColumn<Player, String> name;
+
+    @FXML
+    public TableColumn<Player, String> wins;
+
+    @FXML
+    public TableColumn<Player, String> losses;
+
+    @FXML
+    public TableColumn<Player, String> bestScore;
 
 
     @Override
@@ -75,6 +104,15 @@ public class SetupController implements Controller{
 
     @Override
     public Parent render() throws IOException {
+
+        List<Player> playerList = loadScoreBoard();
+        name.setCellValueFactory(new PropertyValueFactory<>("name"));
+        wins.setCellValueFactory(new PropertyValueFactory<>("wins"));
+        losses.setCellValueFactory(new PropertyValueFactory<>("losses"));
+        bestScore.setCellValueFactory(new PropertyValueFactory<>("bestScore"));
+
+        scoreBoard.setItems(FXCollections.observableArrayList(playerList));
+
         return parent;
     }
 
@@ -108,8 +146,8 @@ public class SetupController implements Controller{
         }
     }
 
-    // HELPER METHODS
 
+    // HELPER METHODS
     private List<TextField> getNameFields() {
         List<TextField> textFields = new ArrayList<>();
         textFields.add(playerOneNameTextField);
@@ -117,6 +155,17 @@ public class SetupController implements Controller{
         textFields.add(playerThreeNameTextField);
         textFields.add(playerFourNameTextField);
         return textFields;
+    }
+
+    private List<Player> loadScoreBoard() {
+        String fileName = Constants.getDataFolderName() + "/" + "scoreboard.json";
+        List<Player> players;
+        try {
+            players = List.of(objectMapper.readValue(Paths.get(fileName).toFile(), Player[].class));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return players;
     }
 
 }

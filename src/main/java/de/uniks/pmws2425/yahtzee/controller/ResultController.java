@@ -1,6 +1,9 @@
 package de.uniks.pmws2425.yahtzee.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import de.uniks.pmws2425.yahtzee.App;
+import de.uniks.pmws2425.yahtzee.Constants;
 import de.uniks.pmws2425.yahtzee.controller.subcontroller.ResultSubViewController;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
@@ -9,18 +12,21 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
+import java.nio.file.Paths;
+import java.util.List;
 
 public class ResultController implements Controller {
 
     private final App app;
     private final GameService gameService;
     private Parent parent;
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @FXML
     public Text winnerText;
@@ -36,6 +42,7 @@ public class ResultController implements Controller {
 
     @FXML
     public ImageView diceTwoImageView;
+    private Player player;
 
 
     public ResultController(App app, GameService gameService) {
@@ -69,7 +76,9 @@ public class ResultController implements Controller {
             winnerText.setText("DRAW");
         }
 
-        backToStartButton.setOnAction(event -> {setBackToStartButton();});
+        backToStartButton.setOnAction(event -> {
+            setBackToStartButton();
+        });
     }
 
     @Override
@@ -90,9 +99,23 @@ public class ResultController implements Controller {
     }
 
     private void setBackToStartButton() {
+        savePlayerStats();
         SetupController setupController = new SetupController(app, gameService);
         setupController.init();
         app.show(setupController);
         destroy();
     }
+
+    public void savePlayerStats() {
+        this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
+        List<Player> players = this.gameService.getPlayers();
+        String fileName = Constants.getDataFolderName() + "/scoreboard.json";
+        try {
+            this.objectMapper.writeValue(Paths.get(fileName).toFile(), players);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        // TODO: Save
+    }
+
 }

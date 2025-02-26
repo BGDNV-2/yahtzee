@@ -238,6 +238,7 @@ public class GameService {
                 }
                 game.setWinner(scoreBoardPlayers.getFirst());
                 game.getWinner().setBestScore(scoreBoardPlayers.getFirst().getPoints());
+                game.setName(null);
                 winnerLoser();
                 return scoreBoardPlayers;
             }
@@ -334,10 +335,16 @@ public class GameService {
     }
 
     public void winnerLoser() {
-        //players.remove(game.getWinner());
+        Player winner = game.getWinner();
         for (Player player : players) {
-            player.setLosses(player.getLosses() + 1);
-            player.setBestScore(player.getPoints());
+            if (player == winner && game.getName() == null) {
+                player.setWins(player.getWins() + 1);
+            } else {
+                player.setLosses(player.getLosses() + 1);
+            }
+            if (player.getPoints() > player.getBestScore()) {
+                player.setBestScore(player.getPoints());
+            }
         }
     }
 
