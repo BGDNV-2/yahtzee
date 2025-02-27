@@ -10,7 +10,8 @@ import java.util.*;
 
 public class GameService {
 
-    private boolean isSeeded;
+    // Important for testing it should be true, if playing, it should be false
+    private boolean isSeeded = true;
     private List<Dice> dices = new ArrayList<>();
     private List<Player> players = new ArrayList<>();
     private final List<String> allFields = Constants.getAllFields();
