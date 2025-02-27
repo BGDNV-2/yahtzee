@@ -119,8 +119,6 @@ public class GameService {
         int straightCount = 1;
 
         for (int i = 0; i < dices.size() - 1; i++) {
-
-
             if (sortedDices.get(i).getNumber() == sortedDices.get(i + 1).getNumber() - 1) {
                 straightCount++;
 
@@ -135,9 +133,9 @@ public class GameService {
             }
         }
 
-        if (isStraight && straightCount == 4) {
+        if (isStraight && straightCount == Constants.getFour()) {
             return Constants.getSmallStraight();
-        } else if (isStraight && straightCount == 5) {
+        } else if (isStraight && straightCount == Constants.getFive()) {
             return Constants.getBigStraight();
         } else {
             return Constants.getZero();
@@ -159,7 +157,6 @@ public class GameService {
             if (dices.get(i).getNumber() != dices.get(i + 1).getNumber()) {
                 return Constants.getZero();
             }
-
         }
 
         if (!player.getPlayedFields().contains(Constants.getYahtzeeField())) {
@@ -205,8 +202,6 @@ public class GameService {
     }
 
     public List<Player> checkWinner() {
-
-
         boolean done = true;
         for (Player player : this.players) {
             if (player.getPlayedFields().size() < allFields.size()) {
@@ -225,6 +220,7 @@ public class GameService {
         if (game.getWinner() != null) {
             return scoreBoardPlayers;
         }
+
         if (scoreBoardPlayers.size() == players.size()) {
             for (int i = 0; i < scoreBoardPlayers.size() - 1; i++) {
                 for (int j = 0; j < scoreBoardPlayers.size() - i - 1; j++) {
@@ -236,17 +232,24 @@ public class GameService {
                 }
             }
 
+            if (scoreBoardPlayers.get(0).getPoints() == scoreBoardPlayers.get(1).getPoints()) {
 
-            for (int i = 0; i < scoreBoardPlayers.size(); i++) {
-                System.out.println("Clasament: Locul " + (i + 1) + scoreBoardPlayers.get(i) + "scor: " + scoreBoardPlayers.get(i).getPoints());
+                for (Player player : scoreBoardPlayers) {
+                    if (player.getPoints() > player.getBestScore()) {
+                        player.setBestScore(player.getPoints());
+                    }
+                }
+
+                game.setWinner(null);
+                game.setName(null);
+                return scoreBoardPlayers;
             }
+
             game.setWinner(scoreBoardPlayers.getFirst());
             game.getWinner().setBestScore(scoreBoardPlayers.getFirst().getPoints());
             game.setName(null);
             winnerLoser();
             return scoreBoardPlayers;
-
-
         }
         return null;
     }
@@ -325,27 +328,31 @@ public class GameService {
 
     // HELPER METHODS
     public List<Dice> getSortedDiceNumbers(List<Dice> dices) {
+
+        List<Dice> sortedDices = new ArrayList<>(dices);
+
         // Bubble Sort
-        for (int i = 0; i < dices.size() - 1; i++) {
-            for (int j = 0; j < dices.size() - i - 1; j++) {
-                if (dices.get(j).getNumber() > dices.get(j + 1).getNumber()) {
-                    Dice tempDice = dices.get(j);
-                    dices.set(j, dices.get(j + 1));
-                    dices.set(j + 1, tempDice);
+        for (int i = 0; i < sortedDices.size() - 1; i++) {
+            for (int j = 0; j < sortedDices.size() - i - 1; j++) {
+                if (sortedDices.get(j).getNumber() > sortedDices.get(j + 1).getNumber()) {
+                    Dice tempDice = sortedDices.get(j);
+                    sortedDices.set(j, sortedDices.get(j + 1));
+                    sortedDices.set(j + 1, tempDice);
                 }
             }
         }
-        return dices;
+        return sortedDices;
     }
 
     public void winnerLoser() {
         Player winner = game.getWinner();
-        if (winner == null) { return; }
+        if (winner == null) {
+            return;
+        }
         for (Player player : players) {
             if (player == winner && game.getName() == null) {
                 player.setWins(player.getWins() + 1);
             } else {
-
                 player.setLosses(player.getLosses() + 1);
             }
             if (player.getPoints() > player.getBestScore()) {
@@ -353,5 +360,4 @@ public class GameService {
             }
         }
     }
-
 }

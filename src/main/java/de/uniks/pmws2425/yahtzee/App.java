@@ -15,19 +15,25 @@ public class App extends Application {
     private Stage stage;
     private Controller controller;
     private GameService gameService;
-
+    private boolean isSeeded;
 
 
     @Override
     public void start(Stage primaryStage) throws Exception {
         this.stage = primaryStage;
-        this.gameService = new GameService(false);
+        this.gameService = new GameService(isSeeded);
         primaryStage.setScene(new Scene(new Label("Loading...")));
         primaryStage.setTitle("Yahtzee");
 
         show(new SetupController(this, this.gameService));
         primaryStage.show();
-        primaryStage.setOnCloseRequest(event -> {controller.destroy();});
+        primaryStage.setOnCloseRequest(event -> {
+            controller.destroy();
+        });
+    }
+
+    public GameService getGameService() {
+        return gameService;
     }
 
     public void show(Controller controller) {

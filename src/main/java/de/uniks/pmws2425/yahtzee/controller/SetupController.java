@@ -3,7 +3,6 @@ package de.uniks.pmws2425.yahtzee.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import de.uniks.pmws2425.yahtzee.App;
 import de.uniks.pmws2425.yahtzee.Constants;
-import de.uniks.pmws2425.yahtzee.model.Dice;
 import de.uniks.pmws2425.yahtzee.model.Player;
 import de.uniks.pmws2425.yahtzee.service.GameService;
 import javafx.collections.FXCollections;
@@ -15,8 +14,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.VBox;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,12 +24,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class SetupController implements Controller{
+public class SetupController implements Controller {
 
-    private final App app;
+    private App app;
     private Parent parent;
     private boolean isSeeded;
-    private final GameService gameService;
+    private GameService gameService;
     private List<Player> players = new ArrayList<>();
     private ObjectMapper objectMapper = new ObjectMapper();
 
@@ -97,8 +96,9 @@ public class SetupController implements Controller{
         }
 
 
-        startButton.setOnAction(event -> {setStartButton();});
-
+        startButton.setOnAction(event -> {
+            setStartButton();
+        });
 
 
     }
@@ -119,7 +119,9 @@ public class SetupController implements Controller{
 
     @Override
     public void destroy() {
-
+        this.players = null;
+        this.app = null;
+        this.gameService = null;
     }
 
     private void setStartButton() {
@@ -135,7 +137,7 @@ public class SetupController implements Controller{
         for (int i = 0; i < players.size(); i++) {
             for (int j = i + 1; j < players.size(); j++) {
                 if (players.get(i).getName().equals(players.get(j).getName())) {
-                    players.get(j).setName(players.get(j). getName() + 1);
+                    players.get(j).setName(players.get(j).getName() + 1);
                 }
             }
         }
@@ -168,13 +170,19 @@ public class SetupController implements Controller{
 
     private List<Player> loadScoreBoard() {
         String fileName = Constants.getDataFolderName() + "/" + "scoreboard.json";
+        File file = new File(fileName);
         List<Player> players;
         try {
+            if (Files.notExists(Paths.get(fileName))) {
+                players = new ArrayList<>();
+                objectMapper.writeValue(file, players);
+            }
             players = new ArrayList<>(List.of(objectMapper.readValue(Paths.get(fileName).toFile(), Player[].class)));
 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
 
         for (int i = 0; i < players.size(); i++) {
             for (int j = 0; j < players.size() - i - 1; j++) {

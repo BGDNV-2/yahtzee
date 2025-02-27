@@ -43,7 +43,6 @@ public class ResultController implements Controller {
 
     @FXML
     public ImageView diceTwoImageView;
-    private Player player;
 
 
     public ResultController(App app, GameService gameService) {
@@ -68,13 +67,13 @@ public class ResultController implements Controller {
         }
 
         // Gimmick for the dices at the winner
-        diceOneImageView.setImage(ResourceService.loadDiceDummyImage(6));
-        diceTwoImageView.setImage(ResourceService.loadDiceDummyImage(5));
+        diceOneImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getSix()));
+        diceTwoImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getFive()));
 
         if (gameService.checkWinner().getFirst().getPoints() != gameService.checkWinner().get(1).getPoints()) {
-            winnerText.setText("WINNER: " + gameService.getGame().getWinner().getName());
+            winnerText.setText(Constants.getWinner() + gameService.getGame().getWinner().getName());
         } else {
-            winnerText.setText("DRAW");
+            winnerText.setText(Constants.getDraw());
         }
 
         backToStartButton.setOnAction(event -> {
@@ -114,7 +113,7 @@ public class ResultController implements Controller {
 
         // Load existent players from the scoreboard
         try {
-           players = new ArrayList<>(List.of((objectMapper.readValue(Paths.get(fileName).toFile(), Player[].class))));
+            players = new ArrayList<>(List.of((objectMapper.readValue(Paths.get(fileName).toFile(), Player[].class))));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -161,7 +160,6 @@ public class ResultController implements Controller {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        // TODO: Save
     }
 
 }

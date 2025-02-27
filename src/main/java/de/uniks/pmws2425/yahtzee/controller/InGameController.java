@@ -31,7 +31,6 @@ public class InGameController implements Controller {
 
     private PropertyChangeListener canPlayPropertyChangeListener;
     private PropertyChangeListener rollsCountPropertyChangeListener;
-    private PropertyChangeListener lockedDicePropertyChangeListener;
     private PropertyChangeListener playedFieldsPropertyChangeListener;
 
 
@@ -88,6 +87,12 @@ public class InGameController implements Controller {
     @FXML
     public Text rollCountText;
 
+    @FXML
+    public ImageView selectedDiceImageView;
+
+    @FXML
+    public ImageView normalDiceImageView;
+
     @Override
     public String getTitle() {
         return "Yahtzee - InGame";
@@ -105,12 +110,14 @@ public class InGameController implements Controller {
         }
 
         // Dummy Dices in the table
-        oneImageView.setImage(ResourceService.loadDiceDummyImage(1));
-        twoImageView.setImage(ResourceService.loadDiceDummyImage(2));
-        threeImageView.setImage(ResourceService.loadDiceDummyImage(3));
-        fourImageView.setImage(ResourceService.loadDiceDummyImage(4));
-        fiveImageView.setImage(ResourceService.loadDiceDummyImage(5));
-        sixImageView.setImage(ResourceService.loadDiceDummyImage(6));
+        oneImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getOne()));
+        twoImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getTwo()));
+        threeImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getThree()));
+        fourImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getFour()));
+        fiveImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getFive()));
+        sixImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getSix()));
+        normalDiceImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getSix()));
+        selectedDiceImageView.setImage(ResourceService.loadDiceDummyImage(Constants.getDummyDice()));
 
         leaveButton.setOnAction(event -> setLeaveButton());
         rollButton.setOnAction(event -> setRollButton());
@@ -121,32 +128,36 @@ public class InGameController implements Controller {
     @Override
     public Parent render() throws IOException {
 
-        diceOneImageView.setOnMouseClicked(event -> {setLockingDice(0, diceOneImageView);});
-        diceTwoImageView.setOnMouseClicked(event -> {setLockingDice(1, diceTwoImageView);});
-        diceThreeImageView.setOnMouseClicked(event -> {setLockingDice(2, diceThreeImageView);});
-        diceFourImageView.setOnMouseClicked(event -> {setLockingDice(3, diceFourImageView);});
-        diceFiveImageView.setOnMouseClicked(event -> {setLockingDice(4, diceFiveImageView);});
+        diceOneImageView.setOnMouseClicked(event -> {
+            setLockingDice(Constants.getZero(), diceOneImageView);
+        });
+        diceTwoImageView.setOnMouseClicked(event -> {
+            setLockingDice(Constants.getOne(), diceTwoImageView);
+        });
+        diceThreeImageView.setOnMouseClicked(event -> {
+            setLockingDice(Constants.getTwo(), diceThreeImageView);
+        });
+        diceFourImageView.setOnMouseClicked(event -> {
+            setLockingDice(Constants.getThree(), diceFourImageView);
+        });
+        diceFiveImageView.setOnMouseClicked(event -> {
+            setLockingDice(Constants.getFour(), diceFiveImageView);
+        });
 
 
         // PCLs
         canPlayPropertyChangeListener = this::canPlayPropertyListener;
         rollsCountPropertyChangeListener = this::rollsCountPropertyListener;
-        lockedDicePropertyChangeListener = this::lockedDicePropertyListener;
         playedFieldsPropertyChangeListener = this::playedFieldsPropertyListener;
 
         for (Player player : gameService.getPlayers()) {
             player.listeners().addPropertyChangeListener(Player.PROPERTY_ROLLS_COUNT, rollsCountPropertyChangeListener);
             player.listeners().addPropertyChangeListener(Player.PROPERTY_CAN_PLAY, canPlayPropertyChangeListener);
-            player.listeners().addPropertyChangeListener(Player.PROPERTY_PLAYED_FIELDS,playedFieldsPropertyChangeListener);
-        }
-
-        for (Dice dice : gameService.getDices()) {
-            dice.listeners().addPropertyChangeListener(Dice.PROPERTY_IS_SELECTED,lockedDicePropertyChangeListener);
+            player.listeners().addPropertyChangeListener(Player.PROPERTY_PLAYED_FIELDS, playedFieldsPropertyChangeListener);
         }
 
 
         playerContainer.getChildren().clear();
-
 
         for (Player player : players) {
             PlayerViewSubController playerViewSubController = new PlayerViewSubController(app, player, gameService);
@@ -166,12 +177,6 @@ public class InGameController implements Controller {
             player.listeners().removePropertyChangeListener(Player.PROPERTY_CAN_PLAY, canPlayPropertyChangeListener);
             player.listeners().removePropertyChangeListener(Player.PROPERTY_PLAYED_FIELDS, playedFieldsPropertyChangeListener);
         }
-
-        for (Dice dice : gameService.getDices()) {
-            dice.listeners().removePropertyChangeListener(Dice.PROPERTY_IS_SELECTED, lockedDicePropertyChangeListener);
-        }
-
-
     }
 
     private void setLeaveButton() {
@@ -207,19 +212,17 @@ public class InGameController implements Controller {
         gameService.roll();
         gameService.calculateYahtzee();
 
-        toggleDice(0, diceOneImageView);
-        toggleDice(1, diceTwoImageView);
-        toggleDice(2, diceThreeImageView);
-        toggleDice(3, diceFourImageView);
-        toggleDice(4, diceFiveImageView);
+        toggleDice(Constants.getZero(), diceOneImageView);
+        toggleDice(Constants.getOne(), diceTwoImageView);
+        toggleDice(Constants.getTwo(), diceThreeImageView);
+        toggleDice(Constants.getThree(), diceFourImageView);
+        toggleDice(Constants.getFour(), diceFiveImageView);
 
         if (gameService.getCurrentPlayer().getRollsCount() >= Constants.getMaxRollCount()) {
             rollButton.setDisable(true);
         } else {
-            rollButton.setText("ROLL");
+            rollButton.setText(Constants.getRoll());
         }
-
-
     }
 
     private void setLockingDice(int index, ImageView imageView) {
@@ -235,8 +238,6 @@ public class InGameController implements Controller {
         }
     }
 
-
-
     // Events PCLs
     private void canPlayPropertyListener(PropertyChangeEvent propertyChangeEvent) {
         if (gameService.getCurrentPlayer().isCanPlay()) {
@@ -249,12 +250,9 @@ public class InGameController implements Controller {
         rollButton.setDisable(false);
         rollCountText.setText(String.valueOf(Constants.getMaxRollCount() - gameService.getCurrentPlayer().getRollsCount()));
     }
-    private void lockedDicePropertyListener(PropertyChangeEvent propertyChangeEvent) {
-
-    }
 
     private void playedFieldsPropertyListener(PropertyChangeEvent propertyChangeEvent) {
-        rollButton.setText("Next Player");
+        rollButton.setText(Constants.getNextPlayer());
         rollCountText.setText(String.valueOf(Constants.getMaxRollCount() - gameService.getCurrentPlayer().getRollsCount()));
         rollButton.setDisable(false);
 
@@ -270,7 +268,7 @@ public class InGameController implements Controller {
         if (gameService.getDices().get(diceNumber).isIsSelected()) {
             imageView.setImage(ResourceService.loadLockedDiceImage(gameService.getDices().get(diceNumber)));
         } else {
-           imageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(diceNumber)));
+            imageView.setImage(ResourceService.loadDiceImage(gameService.getDices().get(diceNumber)));
         }
     }
 
