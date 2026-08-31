@@ -1,4 +1,4 @@
-## PMWT2425 - Yahtzee
+## Yahtzee Spiel (Uni-Projekt)
 
 
 # Graphics
