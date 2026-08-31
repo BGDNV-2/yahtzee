@@ -1,10 +1,41 @@
-## Yahtzee Spiel (Uni-Projekt)
+# Yahtzee
 
+A desktop implementation of the classic dice game **Yahtzee**, developed in Java as part of a university software engineering project.
 
-# Graphics
+The project focuses on object-oriented software design, separation of responsibilities, automated testing and the implementation of the complete game logic.
 
-Die Graphics (die WürfelBilder stammen aus Wikipedia) https://en.wikipedia.org/wiki/Yahtzee Sektion: "Upper section" (18.02.2025 15:11) 
+## Features
 
-# Fonts
+- Local two-player gameplay
+- Complete Yahtzee scoring logic
+- Dynamic calculation of possible scores after each roll
+- Dice can be selected and kept between rolls
+- Automatic player switching
+- Upper and lower score sections
+- Yahtzee bonus handling
+- Win/loss and best-score tracking
+- Graphical desktop interface using JavaFX and FXML
 
-Für eine bessere Darstellung der Zahlen/Text wurde Helvetica und Helvetica Bold benutzt. Die Fonts sind auch in resources/fonts zu finden.
+## Technologies
+
+- **Java 21**
+- **JavaFX 21**
+- **FXML**
+- **Gradle**
+- **JUnit 5**
+- **TestFX**
+- **fulib / fulibScenarios**
+- **Hamcrest**
+
+## Architecture
+
+The application follows an MVC-oriented structure and separates the domain model,
+application logic and user-interface controllers.
+
+```text
+src/main/java/de/uniks/pmws2425/yahtzee/
+├── controller/     # JavaFX controllers and UI interaction
+├── model/          # Domain model
+├── service/        # Game logic and supporting services
+├── App.java
+└── Main.java
