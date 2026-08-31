@@ -6,7 +6,7 @@ The project focuses on object-oriented software design, separation of responsibi
 
 ## Features
 
-- Local two-player gameplay
+- Local two, three or four-player gameplay
 - Complete Yahtzee scoring logic
 - Dynamic calculation of possible scores after each roll
 - Dice can be selected and kept between rolls
